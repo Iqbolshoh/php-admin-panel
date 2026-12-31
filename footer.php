@@ -7,7 +7,7 @@
 
         <footer class="main-footer">
             <div class="float-right d-none d-sm-inline">
-                Admin Panel <strong><a target="_blank" href="https://iqbolshoh.uz/">Iqbolshoh.uz</a></strong>
+                PHP Admin Panel <strong><a target="_blank" href="https://iqbolshoh.uz/">Iqbolshoh.uz</a></strong>
             </div>
             <strong> &copy;<?php echo date('Y'); ?></strong> All rights reserved.
         </footer>
