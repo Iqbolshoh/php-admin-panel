@@ -51,13 +51,13 @@ $active_page = $active_pageInfo['active_page'] ?? null;
     <title><?= htmlspecialchars($page_title !== '' ? $page_title . ' | PHP Admin Panel' : 'PHP Admin Panel') ?></title>
     <link rel="icon" href="./favicon.ico" type="image/x-icon">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&display=swap"
         rel="stylesheet">
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.all.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
 </head>
@@ -111,9 +111,10 @@ $active_page = $active_pageInfo['active_page'] ?? null;
                     </div>
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
-                            <?php foreach ($breadcrumb_Items as $item): ?>
-                                <li class="breadcrumb-item <?= $item['url'] === '#' ? 'active' : '' ?>">
-                                    <?php if ($item['url'] === '#'): ?>
+                            <?php foreach ($breadcrumb_Items as $index => $item): ?>
+                                <?php $isCurrent = $index === array_key_last($breadcrumb_Items); ?>
+                                <li class="breadcrumb-item <?= $isCurrent ? 'active' : '' ?>"<?= $isCurrent ? ' aria-current="page"' : '' ?>>
+                                    <?php if ($isCurrent || $item['url'] === '#'): ?>
                                         <?= htmlspecialchars($item['title']) ?>
                                     <?php else: ?>
                                         <a href="<?= htmlspecialchars($item['url']) ?>"><?= htmlspecialchars($item['title']) ?></a>

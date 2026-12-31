@@ -18,7 +18,7 @@
                         <b>Email</b> <span>admin@example.com</span>
                     </li>
                     <li class="list-group-item d-flex justify-content-between">
-                        <b>Role</b> <span class="badge bg-primary">Admin</span>
+                        <b>Role</b> <span class="badge badge-primary">Admin</span>
                     </li>
                 </ul>
             </div>
@@ -33,20 +33,20 @@
             <!-- Demo form: connect it to your own backend to save the changes. -->
             <form onsubmit="event.preventDefault(); Swal.fire({icon: 'info', title: 'Demo form', text: 'Connect this form to your backend to save profile changes.'});">
                 <div class="card-body">
-                    <div class="mb-3">
-                        <label for="fullName" class="form-label">Full name</label>
+                    <div class="form-group">
+                        <label for="fullName">Full name</label>
                         <input type="text" class="form-control" id="fullName" value="Ilhomjonov Iqbolshoh">
                     </div>
-                    <div class="mb-3">
-                        <label for="email" class="form-label">Email</label>
+                    <div class="form-group">
+                        <label for="email">Email</label>
                         <input type="email" class="form-control" id="email" value="admin@example.com">
                     </div>
-                    <div class="mb-3">
-                        <label for="password" class="form-label">New password</label>
+                    <div class="form-group">
+                        <label for="password">New password</label>
                         <input type="password" class="form-control" id="password" placeholder="Leave empty to keep the current one" autocomplete="new-password">
                     </div>
                 </div>
-                <div class="card-footer text-end">
+                <div class="card-footer text-right">
                     <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i> Save changes</button>
                 </div>
             </form>
