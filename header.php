@@ -48,9 +48,8 @@ $active_page = $active_pageInfo['active_page'] ?? null;
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
     <title><?= htmlspecialchars($page_title) ?></title>
-    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css" rel="stylesheet">
@@ -108,13 +107,17 @@ $active_page = $active_pageInfo['active_page'] ?? null;
             <div class="content-header">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0 text-dark"><?= $page_title ?></h1>
+                        <h1 class="m-0 text-dark"><?= htmlspecialchars($page_title) ?></h1>
                     </div>
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <?php foreach ($breadcrumb_Items as $item): ?>
                                 <li class="breadcrumb-item <?= $item['url'] === '#' ? 'active' : '' ?>">
-                                    <?= $item['url'] === '#' ? $item['title'] : "<a href='{$item['url']}'>{$item['title']}</a>" ?>
+                                    <?php if ($item['url'] === '#'): ?>
+                                        <?= htmlspecialchars($item['title']) ?>
+                                    <?php else: ?>
+                                        <a href="<?= htmlspecialchars($item['url']) ?>"><?= htmlspecialchars($item['title']) ?></a>
+                                    <?php endif; ?>
                                 </li>
                             <?php endforeach; ?>
                         </ol>
@@ -146,9 +149,9 @@ $active_page = $active_pageInfo['active_page'] ?? null;
                         <?php foreach ($menuItems as $menuItem): ?>
                             <li class="nav-item has-treeview <?= $menuItem === $active_menu ? 'menu-open' : '' ?>">
                                 <a class="nav-link <?= $menuItem === $active_menu ? 'active' : '' ?>" href="#">
-                                    <i class="nav-icon <?= $menuItem['icon'] ?>"></i>
+                                    <i class="nav-icon <?= htmlspecialchars($menuItem['icon']) ?>"></i>
                                     <p>
-                                        <?= $menuItem['menuTitle'] ?>
+                                        <?= htmlspecialchars($menuItem['menuTitle']) ?>
                                         <?= !empty($menuItem['pages']) ? '<i class="right fas fa-angle-left"></i>' : '' ?>
                                     </p>
                                 </a>
@@ -156,10 +159,10 @@ $active_page = $active_pageInfo['active_page'] ?? null;
                                     <ul class="nav nav-treeview">
                                         <?php foreach ($menuItem['pages'] as $page): ?>
                                             <li class="nav-item">
-                                                <a href="<?= $page['url'] ?>"
+                                                <a href="<?= htmlspecialchars($page['url']) ?>"
                                                     class="nav-link <?= $page === $active_page ? 'active' : '' ?>">
                                                     <i class="far fa-circle nav-icon"></i>
-                                                    <p><?= $page['title'] ?></p>
+                                                    <p><?= htmlspecialchars($page['title']) ?></p>
                                                 </a>
                                             </li>
                                         <?php endforeach; ?>

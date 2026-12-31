@@ -13,6 +13,9 @@
         </footer>
 
         <script>
+            // Change this to your real logout endpoint (e.g. a script that destroys the session).
+            const LOGOUT_URL = './';
+
             function logout() {
                 Swal.fire({
                     title: 'Are you sure?',
@@ -31,7 +34,7 @@
                             showConfirmButton: false,
                             timer: 1500
                         }).then(() => {
-                            window.location.href = '/logout/';
+                            window.location.href = LOGOUT_URL;
                         });
                     }
                 });
