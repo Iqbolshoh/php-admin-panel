@@ -48,7 +48,7 @@ $active_page = $active_pageInfo['active_page'] ?? null;
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($page_title) ?></title>
+    <title><?= htmlspecialchars($page_title !== '' ? $page_title . ' | PHP Admin Panel' : 'PHP Admin Panel') ?></title>
     <link rel="icon" href="./favicon.ico" type="image/x-icon">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -130,7 +130,7 @@ $active_page = $active_pageInfo['active_page'] ?? null;
             <a href="./" class="brand-link">
                 <img src="./src/images/logo.svg" alt="Logo" class="brand-image img-circle bg-white">
                 <span class="brand-text font-weight-light">
-                    Admin Panel
+                    PHP Admin Panel
                 </span>
             </a>
             <div class="sidebar">
