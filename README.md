@@ -2,12 +2,12 @@
 
 ![PHP](https://img.shields.io/badge/PHP-7.4+-777BB4?style=flat-square&logo=php&logoColor=white)
 ![AdminLTE](https://img.shields.io/badge/AdminLTE-3.2-3C8DBC?style=flat-square)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-4.6-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
 ![Font Awesome](https://img.shields.io/badge/Font_Awesome-6.5-528DD7?style=flat-square&logo=fontawesome&logoColor=white)
 ![No database](https://img.shields.io/badge/database-none-lightgrey?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 
-**PHP Admin Panel** is a lightweight, ready-to-extend **admin dashboard template** built with plain **PHP**, **AdminLTE 3** and **Bootstrap**. The whole sidebar is driven by one PHP array, the page title, breadcrumb and active menu item are worked out automatically, and every page shares the same header and footer. It needs no database, no Composer and no build step — drop it on any PHP server and start adding your own pages.
+**PHP Admin Panel** is a small, ready-to-extend **admin dashboard template** written in plain **PHP** on top of **AdminLTE 3**. One PHP array describes the whole sidebar; from it the panel works out the page title, the heading, the breadcrumb trail and the active menu item on every page. There is no database, no Composer and no build step: copy the folder to any PHP server and start adding pages.
 
 ![PHP Admin Panel dashboard](./screenshots/dashboard.jpg)
 
@@ -16,179 +16,148 @@
 - [Features](#-features)
 - [Screenshots](#-screenshots)
 - [How to Use](#-how-to-use)
-- [Getting Started](#️-getting-started)
+- [Getting Started](#-getting-started)
 - [Project Structure](#-project-structure)
-- [Technologies Used](#-technologies-used)
+- [Tech Stack](#-tech-stack)
 - [Contributing](#-contributing)
 - [License](#-license)
 - [Connect with Me](#-connect-with-me)
 
-## 🚀 Features
+## ✨ Features
 
-- 🧭 **Data-driven sidebar** — sections, icons and pages come from the `$menuItems` array in `header.php`; no menu HTML to edit.
-- 🍞 **Automatic breadcrumbs and titles** — the current file name is matched against the menu, so the `<title>`, page heading, breadcrumb trail, open section and highlighted link are always right.
-- 📈 **Dashboard stat cards** — four AdminLTE "small box" widgets (orders, bounce rate, registrations, visitors) ready to be wired to real numbers.
-- 👤 **Profile page** — a profile card plus an "Edit profile" form (a demo form you connect to your own backend).
-- 🚪 **Logout confirmation** — a SweetAlert2 dialog asks before logging out, then redirects to a configurable `LOGOUT_URL`.
-- ↔️ **Collapsible sidebar** — the hamburger button shrinks the sidebar to icons on desktop and slides it in on mobile.
-- 🔍 **Top navbar** — search box and message / notification badges as placeholders for your own features.
-- 🧩 **Shared layout** — every page is just `include header.php` → your content → `include footer.php`.
+- 🧭 **One-array sidebar** — sections, icons and pages live in `$menuItems` at the top of `header.php`; there is no menu HTML to edit.
+- 🍞 **Automatic titles and breadcrumbs** — the current file name is matched against the menu, so the `<title>` (`Profile | PHP Admin Panel`), the heading, the breadcrumb, the open section and the highlighted link are always right.
+- 📈 **Dashboard cards** — four AdminLTE "small box" widgets (orders, bounce rate, registrations, visitors) waiting for real numbers.
+- 👤 **Profile page** — a profile card and an "Edit profile" form; the demo form shows a SweetAlert2 notice until you connect your backend.
+- 🚪 **Logout confirmation** — a SweetAlert2 dialog asks first, shows a success message, then redirects to a configurable `LOGOUT_URL`.
+- ↔️ **Collapsible sidebar** — the hamburger button shrinks the sidebar to icons on desktop and slides it in as a drawer on phones.
+- 🔍 **Top navbar** — a search box and message / notification badges as placeholders for your own features.
+- 🧩 **Shared layout** — every page is `include 'header.php'` → your content → `include 'footer.php'`.
 - 🛡️ **Escaped output** — menu titles, URLs and breadcrumbs go through `htmlspecialchars()`.
-- 📱 **Responsive** — works on phones, tablets and desktops.
+- 📱 **Responsive** — tested at desktop (1440 px), tablet (820 px) and phone (390 px) widths.
 
-## 👀 Screenshots
+## 📸 Screenshots
+
+### 🖥️ Desktop
+
+| Dashboard | Collapsed sidebar |
+| :---: | :---: |
+| ![Dashboard](./screenshots/dashboard.jpg) | ![Collapsed sidebar](./screenshots/collapsed.jpg) |
+| **Settings section opened** | **Profile** |
+| ![Menu expanded](./screenshots/menu-expanded.jpg) | ![Profile](./screenshots/profile.jpg) |
+| **Profile form notice** | **Logout confirmation** |
+| ![Profile save notice](./screenshots/profile-save.jpg) | ![Logout confirmation](./screenshots/logout.jpg) |
+| **Logged out** | |
+| ![Logout success](./screenshots/logout-success.jpg) | |
+
+### 📟 Tablet
 
 | Dashboard | Profile |
 | :---: | :---: |
-| ![Dashboard](./screenshots/dashboard.jpg) | ![Profile](./screenshots/profile.jpg) |
-| **Logout confirmation** | **Collapsed sidebar** |
-| ![Logout confirmation](./screenshots/logout.jpg) | ![Collapsed sidebar](./screenshots/collapsed.jpg) |
+| <img src="./screenshots/tablet-dashboard.jpg" alt="Tablet dashboard" width="360"> | <img src="./screenshots/tablet-profile.jpg" alt="Tablet profile" width="360"> |
 
 ### 📱 Mobile
 
-| Dashboard | Sidebar menu | Profile | Logout dialog |
-| :---: | :---: | :---: | :---: |
-| <img src="./screenshots/mobile-dashboard.jpg" alt="Mobile dashboard" width="180"> | <img src="./screenshots/mobile-menu.jpg" alt="Mobile sidebar menu" width="180"> | <img src="./screenshots/mobile-profile.jpg" alt="Mobile profile" width="180"> | <img src="./screenshots/mobile-logout.jpg" alt="Mobile logout dialog" width="180"> |
+| Dashboard | Sidebar drawer | Profile |
+| :---: | :---: | :---: |
+| <img src="./screenshots/mobile-dashboard.jpg" alt="Mobile dashboard" width="240"> | <img src="./screenshots/mobile-menu.jpg" alt="Mobile menu" width="240"> | <img src="./screenshots/mobile-profile.jpg" alt="Mobile profile" width="240"> |
+| **Profile form notice** | **Logout confirmation** | **Logged out** |
+| <img src="./screenshots/mobile-profile-save.jpg" alt="Mobile profile notice" width="240"> | <img src="./screenshots/mobile-logout.jpg" alt="Mobile logout" width="240"> | <img src="./screenshots/mobile-logout-success.jpg" alt="Mobile logout success" width="240"> |
 
-## 🧭 How to Use
+## 🧑‍💻 How to Use
 
-### Add a new page
+### ➕ Add a page
 
 1. Create a file, for example `users.php`:
 
    ```php
    <?php include './header.php'; ?>
 
-   <div class="row">
-       <div class="col-12">
-           <div class="card">
-               <div class="card-body">Your content here</div>
-           </div>
-       </div>
+   <div class="card">
+       <div class="card-body">Your content here</div>
    </div>
 
    <?php include './footer.php'; ?>
    ```
 
-2. Register it in the `$menuItems` array at the top of `header.php`:
+2. Register it in `$menuItems` in `header.php`:
 
    ```php
-   $menuItems = [
-       [
-           "menuTitle" => "Dashboard",
-           "icon" => "fas fa-tachometer-alt",
-           "pages" => [
-               ["title" => "Home", "url" => "index.php"]
-           ],
+   [
+       "menuTitle" => "Users",
+       "icon" => "fas fa-users",
+       "pages" => [
+           ["title" => "All users", "url" => "users.php"]
        ],
-       [
-           "menuTitle" => "Users",          // section name in the sidebar
-           "icon" => "fas fa-users",        // any Font Awesome 6 icon
-           "pages" => [
-               ["title" => "All users", "url" => "users.php"]
-           ],
-       ],
-   ];
+   ],
    ```
 
-3. Open `users.php` — the sidebar section opens, the link is highlighted, and the heading and breadcrumb show **Users / All users**.
+That is all: the sidebar link, the title, the heading and the breadcrumb appear on their own.
 
-| Key | Meaning |
-| --- | --- |
-| `menuTitle` | Section name in the sidebar and first breadcrumb item |
-| `icon` | Font Awesome class for the section icon |
-| `pages` | List of pages; each has a `title` (heading + breadcrumb) and a `url` (file name) |
+### 🚪 Connect logout
 
-> A page is matched by its **file name** (`basename($_SERVER['SCRIPT_NAME'])`), so every page must live in the project root and be listed exactly once.
+Set `LOGOUT_URL` in `footer.php` to your real logout script (one that destroys the session).
 
-### Connect the logout button
+### 👤 Connect the profile form
 
-The template has no authentication of its own. Set `LOGOUT_URL` in `footer.php` to your real logout script (one that calls `session_destroy()`), and protect your pages with your own login check at the top of `header.php`.
+Replace the demo `onsubmit` handler in `profile.php` with a real `action`/`method` that saves the data on your server.
 
-### Change the branding
+## 🚀 Getting Started
 
-- Logo: `src/images/logo.svg`
-- Profile picture: `src/images/profile_picture/default.png`
-- Panel name, user name and footer link: `header.php` and `footer.php`
-
-## 🛠️ Getting Started
-
-### Requirements
-
-- PHP **7.4+** (PHP 8.x recommended)
-- Any web server (Apache, Nginx, XAMPP/WAMP/MAMP) or PHP's built-in server
-- An internet connection — AdminLTE, Bootstrap, jQuery, Font Awesome and SweetAlert2 load from CDNs
-
-### 1️⃣ Clone the repository
+You need PHP 7.4 or newer. The CSS and JavaScript load from public CDNs, so the browser needs internet access.
 
 ```bash
 git clone https://github.com/Iqbolshoh/php-admin-panel.git
 cd php-admin-panel
+php -S 127.0.0.1:8000
 ```
 
-### 2️⃣ Run it
+Open <http://127.0.0.1:8000> in your browser. Any Apache or Nginx + PHP host works the same way: copy the folder into the web root.
 
-```bash
-php -S localhost:8000
-```
+## 🗂 Project Structure
 
-Or copy the folder into your server's web root (`htdocs`, `www`, …).
-
-### 3️⃣ Open it in your browser
-
-<http://localhost:8000>
-
-## 📂 Project Structure
-
-```
+```text
 php-admin-panel/
-├── header.php                   # <head>, CDN assets, navbar, sidebar, page header and the $menuItems config
-├── footer.php                   # Closing markup, footer and the logout confirmation (LOGOUT_URL)
-├── index.php                    # Dashboard page with stat cards
-├── profile.php                  # Profile card and edit-profile demo form
+├── index.php          # Dashboard with four stat cards
+├── profile.php        # Profile card and demo edit form
+├── header.php         # $menuItems config, <head>, navbar, sidebar, breadcrumb
+├── footer.php         # Footer and the logout confirmation script
 ├── favicon.ico
-├── src/images/
-│   ├── logo.svg                 # Sidebar logo
-│   ├── banner.png               # Project banner
-│   └── profile_picture/default.png
-├── screenshots/                 # Images used in this README
+├── src/images/        # Logo, banner and default profile picture
+├── screenshots/       # Images used in this README
 └── LICENSE
 ```
 
-## 🖥 Technologies Used
+## 🛠 Tech Stack
 
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
-![AdminLTE](https://img.shields.io/badge/AdminLTE-3C8DBC?style=for-the-badge)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![jQuery](https://img.shields.io/badge/jQuery-0769AD?style=for-the-badge&logo=jquery&logoColor=white)
-![Font Awesome](https://img.shields.io/badge/Font_Awesome-528DD7?style=for-the-badge&logo=fontawesome&logoColor=white)
-![SweetAlert2](https://img.shields.io/badge/SweetAlert2-7066E0?style=for-the-badge)
+- 🐘 **PHP** — layout includes and the menu logic (no framework, no database)
+- 🎨 **AdminLTE 3.2** — dashboard look, sidebar, treeview and push menu
+- 🅱️ **Bootstrap 4.6** — grid and components (the version AdminLTE 3 is built for)
+- 🔣 **Font Awesome 6.5** — icons
+- 🔔 **SweetAlert2** — logout and form dialogs
+- 💲 **jQuery 3.7** — required by AdminLTE's widgets
 
 ## 🤝 Contributing
 
-Contributions are welcome! Some ideas:
+Ideas that would fit well:
 
-- a login page with PHP sessions and a real logout script;
-- a MySQL-backed users page (CRUD with prepared statements);
-- live numbers and a chart (Chart.js) on the dashboard;
-- a dark mode toggle;
-- working search and notification dropdowns.
+- 🔐 a real login page with PHP sessions;
+- 📊 live numbers and a Chart.js chart on the dashboard;
+- 🌙 a dark mode toggle;
+- 🔔 working search and notification dropdowns.
 
 1. Fork the repository.
 2. Create a branch: `git checkout -b feature/my-idea`.
 3. Commit your changes: `git commit -m "Add my idea"`.
 4. Push the branch and open a pull request.
 
-## 📜 License
+## 📄 License
 
-This project is open-source and available under the [MIT License](./LICENSE).
+This project is available under the [MIT License](./LICENSE).
 
 ## 📬 Connect with Me
 
-💬 I love meeting new people and discussing tech, business, and creative ideas. Let's connect! You can reach me on these platforms:
+💬 I love meeting new people and talking about tech, business and creative ideas. You can reach me here:
 
 <div align="center">
 
